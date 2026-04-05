@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ammares Sawangchot - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b0b0b;
+            --text-color: #e0e0e0;
+            --accent-color: #E50914; /* สีแดงสไตล์โรงภาพยนตร์ */
+            --box-bg: #141414;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Prompt', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        /* แถบเมนูด้านบน */
+        header {
+            background: linear-gradient(to bottom, #2a0000, #0b0b0b);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        h1 { margin: 0; color: #fff; text-transform: uppercase; letter-spacing: 2px; font-size: 1.8em; }
+        nav { margin-top: 15px; }
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 0.95em;
+        }
+        nav a:hover { color: var(--accent-color); }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .section-title {
+            font-size: 1.8em;
+            color: #fff;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+            margin: 60px 0 30px 0;
+            text-transform: uppercase;
+        }
+
+        /* กล่อง About Me พร้อมรูปโปรไฟล์ */
+        .about-box {
+            background: var(--box-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(229, 9, 20, 0.1);
+            border: 1px solid #333;
+        }
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        @media (min-width: 900px) {
+            .about-content {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+        }
+        /* ตั้งค่ารูปโปรไฟล์ */
+        .profile-img {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            border-radius: 8px;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 8px 20px rgba(229, 9, 20, 0.3);
+            flex-shrink: 0; 
+        }
+        .about-text {
+            flex: 1;
+        }
+        .thai-distributed {
+            text-align: justify;
+            text-justify: inter-word;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #ddd;
+            text-indent: 2em; /* ย่อหน้า */
+        }
+
+        /* Grid สำหรับ Video และ Image */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--box-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #222;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(229, 9, 20, 0.2);
+            border-color: var(--accent-color);
+        }
+        
+        /* วิดีโอ (16:9) */
+        .video-wrap {
+            position: relative;
+            padding-bottom: 56.25%; 
+            height: 0;
+            background: #000;
+        }
+        .video-wrap iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; border: none;
+        }
+        .card-info { padding: 15px; }
+        .card-title { font-size: 1em; color: #fff; margin: 0 0 5px 0; font-weight: 600; }
+        .card-desc { font-size: 0.85em; color: #aaa; margin: 0; }
+
+        /* การ์ดภาพนิ่ง (ลิงก์ออก) */
+        .photo-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 150px;
+            background: linear-gradient(45deg, #1a0000, #330000);
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: 600;
+            border: 1px solid var(--accent-color);
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        .photo-card:hover { background: var(--accent-color); color: #fff; }
+
+        /* แกลเลอรีเบื้องหลังการทำงาน */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+        .gallery-item img:hover { border-color: var(--accent-color); transform: scale(1.02); }
+        
+        .drive-link-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: var(--accent-color);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        .drive-link-btn:hover { background-color: #b0060f; }
+
+        /* ไอคอนติดต่อ */
+        .contact-box { text-align: center; margin-top: 20px; }
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .contact-item {
+            background: var(--box-bg);
+            padding: 20px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 120px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+        .contact-item i { font-size: 2.5em; margin-bottom: 10px; color: var(--accent-color); }
+        .contact-item:hover { border-color: var(--accent-color); transform: translateY(-5px); }
+        .contact-item span { font-size: 0.9em; margin-top: 5px; }
+
+        footer { text-align: center; padding: 20px; background: #050505; color: #555; margin-top: 50px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ammares Sawangchot</h1>
+        <nav>
+            <a href="#about">About Me</a>
+            <a href="#youtube">YouTube</a>
+            <a href="#short-mv">หนังสั้น/MV</a>
+            <a href="#photo">ภาพนิ่ง</a>
+            <a href="#bts">เบื้องหลังการทำงาน</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-box">
+                <div class="about-content">
+                    <img src="https://drive.google.com/uc?export=view&id=1lnovMUyw06rDugS9BOTo-UiaDe8TIr2o" alt="Ammares Sawangchot" class="profile-img">
+                    
+                    <div class="about-text">
+                        <div class="thai-distributed">
+                            สวัสดีครับ ผมนายอมเรศ สว่างโชติ ปัจจุบันเป็นนักศึกษาชั้นปีที่ 3 วิทยาลัยนิเทศศาสตร์ สาขาภาพยนตร์และสื่อดิจิทัล มหาวิทยาลัยราชภัฏสวนสุนันทา
+                        </div>
+                        <div class="thai-distributed" style="margin-top: 15px;">
+                            ผมมีประสบการณ์ด้านการผลิตสื่อออนไลน์และโปรดักชันภาพยนตร์มามากกว่า 5 ปี โดยผ่านงานมาแล้วหลากหลายรูปแบบ ตั้งแต่โปรเจกต์ช่องยูทูประดับล้านซับ ไปจนถึงกองถ่ายภาพยนตร์ ในตำแหน่งผู้กำกับ, ผู้กำกับภาพ (DOP), โปรดิวเซอร์ และนักตัดต่อวิดีโอ ผมมีความคุ้นเคยกับกระบวนการทำงานทั้งระบบ ตั้งแต่การจัดเตรียมเอกสาร Pre-Production ไปจนถึง Post-Production ด้วยโปรแกรม <strong>Adobe Premiere Pro, After Effects, Photoshop และ DaVinci Resolve</strong> สามารถทำงานร่วมกับ Influencer และทำงานเป็นทีมได้เป็นอย่างดี โดยตอนนี้ผมกำลังมองหาโอกาสในการฝึกงานเพื่อเติบโตและพัฒนาความคิดสร้างสรรค์ในสายงานโปรดักชันอย่างมืออาชีพครับ
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="youtube">
+            <h2 class="section-title">YouTube</h2>
+            
+            <h3 style="color: var(--accent-color);">ผลงานช่อง ZBD!</h3>
+            <div class="grid-container">
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/ClAJE6gdC5o" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">ไอ้โฮโมเซเปี้ยน หยิบหย่ง!!!</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/r9A3s37TyLo" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">IDOL FIGHT!! - Coach Nay vs Jos Mendonca</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/xTvcOayiepw" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">เซียน ROV!! จะทายถูกหรือไม่?!!</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/1dky_SKMiw8" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">เซียนเกม!! Mister M</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/M_SetDhI4tE" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">ทำไม 1วันต้องมี 24ชั่วโมง?!!</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/Dgu840ktses" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">จะมาลองทายอายุของคุณ!!!</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/MxC_GGeNNnw" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">ยิกยิก - POKMINDSET feat. SpriteDer SPD</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/drzM3p9ppMk" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">เซียนหนังดิสนี่ย์!! AVANATE</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/48GewXkQPHI" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">เขียนตามคำบอก!!</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/2fnHgqWQ_Qo" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">วาดรูปทายคำ!! EP.2</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/C1vr5E8yJXA" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">ลองเจาะลูกโป่ง!! ห้ามแตก</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/uGdl0utNm-g" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">สวนสนุกเล่นอย่างเดียวไม่ต้องถาม</h3></div></div>
+            </div>
+
+            <h3 style="color: var(--accent-color); margin-top: 40px;">ผลงานช่อง ดูวนไป (สปอยหนัง)</h3>
+            <div class="grid-container">
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/ZpN1YhZEBqk" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">พลังเทพสายฟ้า</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/FVCdxaGm1Ug" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">เมื่อคนอ่อนแอสมัครเป็นตำรวจ</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/Z8wA6FO3Xcg" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">ยอดทหารโคตรอันตราย ปะทะ ตำรวจชั่ว</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/FiMOFY3s5FI" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">เขาคือนักบินที่เก่ง(เกินไป)</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/-prVzjvOk5A" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">ยอดตำรวจไม่กลัวตาย ปะทะ ฆตก.หน้ายิ้ม</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/iGbNPMSq-Qo" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">หญิงสาวโดนของ (คุณไสยอินเดีย)</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/EB_zHRV2huc" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">หนุ่มยากจน เป็นคอลเซ็นเตอร์</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/HhCIcqmnqfI" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">ศาสตราจารย์อัจฉริยะคณิตศาสตร์</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/gGYB0eDJsj4" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">เด็กชายใจเด็ด เข้าแก๊งเจ้าพ่อ</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/BltGMewzVPs" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">มหันตภัยคลื่นยักษ์</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/snlKSCQzdxk" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">สท.คนใหม่ไม่ธรรมดา</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/-cIGNV6Vldk" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">ชายใจเย็นกลับมาหัวร้อน</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/IvCHZuaKp9g" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">งานศพฉบับอินเดีย</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/Ir5aMabh-CI" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">เด็กหลังห้องเรียกค่าไถ่ครูใหญ่</h3></div></div>
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/ayNcC8w-U-Q" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">ชายอ่อนแอ ได้รับพลังจากเลือดหนุมาน</h3></div></div>
+            </div>
+
+            <h3 style="color: var(--accent-color); margin-top: 40px;">ผลงานเพิ่มเติม</h3>
+            <div class="grid-container" style="grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));">
+                <div class="card"><div class="video-wrap"><iframe src="https://www.youtube.com/embed/3a_Pup1iVQw" loading="lazy" allowfullscreen></iframe></div><div class="card-info"><h3 class="card-title">เกมผีไทย...กลับบ้านในทางสามแพร่ง</h3></div></div>
+            </div>
+        </section>
+
+        <section id="short-mv">
+            <h2 class="section-title">หนังสั้น / MV</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/IMpsGG_Zs6M" loading="lazy" allowfullscreen></iframe></div>
+                    <div class="card-info"><h3 class="card-title">งานคลิปหนังสั้น เจน AI</h3></div>
+                </div>
+                <div class="card">
+                    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/dQW4KYJo0O8" loading="lazy" allowfullscreen></iframe></div>
+                    <div class="card-info"><h3 class="card-title">ผลงานหนังสั้นเรื่อง รับมันไป</h3><p class="card-desc">ผู้กำกับ, เขียนบท, ตัดต่อ</p></div>
+                </div>
+                <div class="card">
+                    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/vVenYKfioto" loading="lazy" allowfullscreen></iframe></div>
+                    <div class="card-info"><h3 class="card-title">ตัวอย่างหนัง The hole</h3><p class="card-desc">ผู้กำกับ, เขียนบท, ตัดต่อ, DOP</p></div>
+                </div>
+                <div class="card">
+                    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/zclkBMRVFa0" loading="lazy" allowfullscreen></iframe></div>
+                    <div class="card-info"><h3 class="card-title">หนังสั้น ฮอดเฮา</h3><p class="card-desc">เขียนบท, ตัดต่อ, DOP</p></div>
+                </div>
+                <div class="card">
+                    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/9OuggCYNiR8" loading="lazy" allowfullscreen></iframe></div>
+                    <div class="card-info"><h3 class="card-title">หนังสั้น คำขอ</h3><p class="card-desc">ตัดต่อ, DOP</p></div>
+                </div>
+                <div class="card">
+                    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/3rSpvj2Efbw" loading="lazy" allowfullscreen></iframe></div>
+                    <div class="card-info"><h3 class="card-title">COVER MV ABC</h3><p class="card-desc">ผู้กำกับ, ตัดต่อ, DOP</p></div>
+                </div>
+                <div class="card">
+                    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/i6T5LLz9J5U" loading="lazy" allowfullscreen></iframe></div>
+                    <div class="card-info"><h3 class="card-title">COVER MV ลองฟังแล</h3><p class="card-desc">ตัดต่อ, DOP</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="photo">
+            <h2 class="section-title">ภาพนิ่ง</h2>
+            <div class="grid-container">
+                <a href="https://photos.app.goo.gl/j8ZLsj9juhjuX8Si8" target="_blank" class="photo-card">
+                    <i class="fa-regular fa-images" style="margin-right: 10px;"></i> Behind the scene MV ABC
+                </a>
+                <a href="https://photos.app.goo.gl/8DEbEzsij7k7AP789" target="_blank" class="photo-card">
+                    <i class="fa-solid fa-graduation-cap" style="margin-right: 10px;"></i> รับปริญญา มศว. (วันจริง)
+                </a>
+                <a href="https://photos.app.goo.gl/eXxekpMoHCy4FX9SA" target="_blank" class="photo-card">
+                    <i class="fa-solid fa-camera-retro" style="margin-right: 10px;"></i> รับปริญญา มศว. (วันซ้อม)
+                </a>
+                <a href="https://photos.app.goo.gl/AEGoujD58WhWQo8u8" target="_blank" class="photo-card">
+                    <i class="fa-solid fa-camera" style="margin-right: 10px;"></i> งานบวช
+                </a>
+            </div>
+        </section>
+
+        <section id="bts">
+            <h2 class="section-title">เบื้องหลังการทำงาน</h2>
+            <div class="about-box">
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="https://drive.google.com/uc?export=view&id=17DtRIHu7K2t-ixKhhnbASuMUoD98KeK0" alt="ภาพเบื้องหลังการทำงาน 1" loading="lazy"></div>
+                    <div class="gallery-item"><img src="https://drive.google.com/uc?export=view&id=1hJPCSS2CcbJfkrbw2nf9aq59yU6x685v" alt="ภาพเบื้องหลังการทำงาน 2" loading="lazy"></div>
+                    <div class="gallery-item"><img src="https://drive.google.com/uc?export=view&id=16CJgTS5OvvSBwUk2i2sXrax1ynQzPfeY" alt="ภาพเบื้องหลังการทำงาน 3" loading="lazy"></div>
+                    <div class="gallery-item"><img src="https://drive.google.com/uc?export=view&id=1Q6pg0iJWghS2nzhsgD570wfszIS6k-XT" alt="ภาพเบื้องหลังการทำงาน 4" loading="lazy"></div>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="https://drive.google.com/drive/folders/166BpkvcvYzRUtrxzd4eltIPbpPkOAh5H?usp=drive_link" target="_blank" class="drive-link-btn">
+                        <i class="fa-brands fa-google-drive"></i> เปิดดูรูปภาพทั้งหมดใน Google Drive
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title" style="text-align: center; border: none;">ติดต่อ (Contact)</h2>
+            <div class="contact-box">
+                <div class="contact-grid">
+                    <a href="mailto:ammaressawangchot@gmail.com" class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <strong>Email</strong>
+                        <span>คลิกเพื่อส่งอีเมล</span>
+                    </a>
+                    <a href="tel:0659647576" class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <strong>Phone</strong>
+                        <span>065-964-7576</span>
+                    </a>
+                    <a href="https://www.facebook.com/ammares.sawangchot" target="_blank" class="contact-item">
+                        <i class="fa-brands fa-square-facebook"></i>
+                        <strong>Facebook</strong>
+                        <span>Ammares Sawangchot</span>
+                    </a>
+                    <a href="https://www.instagram.com/film_mpn/" target="_blank" class="contact-item">
+                        <i class="fa-brands fa-instagram"></i>
+                        <strong>Instagram</strong>
+                        <span>Filmmpn</span>
+                    </a>
+                    <a href="https://line.me/ti/p/~Filmmpn" target="_blank" class="contact-item">
+                        <i class="fa-brands fa-line"></i>
+                        <strong>LINE ID</strong>
+                        <span>Filmmpn</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Ammares Sawangchot. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
